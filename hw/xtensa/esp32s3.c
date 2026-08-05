@@ -861,6 +861,9 @@ static void esp32s3_machine_init(MachineState *machine)
         sysbus_realize(SYS_BUS_DEVICE(&ss->jtag), &error_fatal);
         MemoryRegion *mr = sysbus_mmio_get_region(SYS_BUS_DEVICE(&ss->jtag), 0);
         memory_region_add_subregion_overlap(sys_mem, DR_REG_USB_SERIAL_JTAG_BASE, mr, 0);
+        sysbus_connect_irq(SYS_BUS_DEVICE(&ss->jtag), 0,
+                           qdev_get_gpio_in(intmatrix_dev,
+                                            ETS_USB_SERIAL_JTAG_INTR_SOURCE));
     }
 
     /* SPI1 controller (SPI Flash) */
@@ -1317,4 +1320,3 @@ static void esp32s3_machine_type_init(void)
 }
 
 type_init(esp32s3_machine_type_init);
-

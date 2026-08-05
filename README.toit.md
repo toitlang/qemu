@@ -200,26 +200,23 @@ qemu-toit-<version>-<platform>/
 QEMU should have its own release version. It should not reuse Toit SDK version
 numbers; compatibility is established by tests and release notes.
 
-The existing Toit action is
-[`toitlang/action-setup`](https://github.com/toitlang/action-setup). QEMU should
-preferably use a separate action, for example `toitlang/action-qemu-setup`,
-because the SDK and emulator have independent versions and use cases. A
-workflow can then compose them:
+The existing
+[`toitlang/action-setup`](https://github.com/toitlang/action-setup) action can
+install QEMU alongside the Toit SDK. QEMU installation is opt-in because the
+SDK and emulator have independent versions and use cases:
 
 ```yaml
 - uses: toitlang/action-setup@v1
   with:
-    toit-version: latest
-
-- uses: toitlang/action-qemu-setup@v1
-  with:
-    qemu-version: latest
+    toit-version: v2.0.0-alpha.195
+    qemu-version: v9.2.2-toitlang.1
 ```
 
-The next deliverable is a separate `toitlang/action-qemu-setup` repository. It
-should resolve an exact version or `latest`, select the archive for the runner,
-verify `SHA256SUMS`, cache or extract it, add its `bin` directory to `PATH`,
-and expose the installed version plus both executable paths as outputs.
+Omitting `qemu-version` does not install QEMU. The value `latest` selects the
+latest published Toit QEMU release; an exact version is preferable for
+reproducible CI. The action selects the archive for the runner, verifies
+`SHA256SUMS`, extracts it, adds its `bin` directory to `PATH`, and exposes the
+installed version plus both executable paths as outputs.
 
 ## Maintenance guidance
 

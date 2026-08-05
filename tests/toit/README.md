@@ -54,6 +54,26 @@ export TOIT_C3_ENVELOPE=/path/to/firmware-esp32c3.envelope
 tests/toit/run-c3-boot-test.sh
 ```
 
+## ESP32-S3 USB Serial/JTAG
+
+This test needs an ESP32-S3 firmware envelope built with
+`CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y`. It verifies ROM and firmware output,
+ESP-IDF interrupt-driven input, and Toit's stdin, stdout, and stderr on the
+emulated USB Serial/JTAG console:
+
+```sh
+export TOIT_S3_USB_ENVELOPE=/path/to/firmware-esp32s3-usb.envelope
+tests/toit/run-usb-serial-jtag-test.sh
+```
+
+The USB Serial/JTAG device type contains dots, so QEMU's shorthand
+`-global TYPE.property=value` form cannot address it. Use the structured form:
+
+```sh
+-chardev stdio,id=usb \
+-global driver=misc.esp32c3.usb_serial_jtag,property=chardev,value=usb
+```
+
 Set `QEMU_SYSTEM_XTENSA`, `QEMU_SYSTEM_RISCV32`, or `TOIT` to override the
 default executables. `HOST_HTTP_PORT` defaults to 18080. Test timeouts are
 expressed as 100 ms polling ticks through `QEMU_TIMEOUT_TICKS`.
